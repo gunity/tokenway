@@ -1,0 +1,12 @@
+pve_endpoint  = "https://10.0.0.2:8006/"
+pve_api_token = "user@realm!tokenid=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+ip_cidr       = "10.0.0.10/24"
+gateway       = "10.0.0.1"
+dns_servers   = ["10.0.0.1"]
+
+# optional
+# pve_insecure        = false
+# pve_node            = "pve"
+# pve_image_datastore = "local"
+# pve_vm_datastore    = "local-lvm"
+# ssh_public_key_file = "~/.ssh/id_ed25519.pub"

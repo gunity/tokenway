@@ -24,6 +24,18 @@ rust:
     - cargo clippy --all-targets -- -D warnings
     - cargo test
 
+terraform:
+  stage: check
+  image:
+    name: hashicorp/terraform:1.17
+    entrypoint: [""]
+  variables:
+    TF_CLI_CONFIG_FILE: $CI_PROJECT_DIR/infra/terraform/mirror.tfrc
+  script:
+    - terraform fmt -check -recursive infra/terraform
+    - terraform -chdir=infra/terraform/proxmox init -backend=false
+    - terraform -chdir=infra/terraform/proxmox validate
+
 docker:
   stage: build
   needs: [rust]
