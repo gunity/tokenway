@@ -36,6 +36,21 @@ terraform:
     - terraform -chdir=infra/terraform/proxmox init -backend=false
     - terraform -chdir=infra/terraform/proxmox validate
 
+ansible-lint:
+  stage: check
+  image: python:3.13-slim
+  variables:
+    PIP_CACHE_DIR: $CI_PROJECT_DIR/.cache/pip
+  cache:
+    key: ansible-lint
+    paths: [.cache/pip/]
+  before_script:
+    - pip install --quiet --root-user-action=ignore ansible-core ansible-lint
+  script:
+    - cd infra/ansible
+    - ansible-galaxy collection install -r requirements.yml
+    - ansible-lint
+
 docker:
   stage: build
   needs: [rust]
