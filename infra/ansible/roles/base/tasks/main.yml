@@ -1,0 +1,26 @@
+- name: Upgrade all packages
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+    upgrade: dist
+  tags: [never, upgrade]
+
+- name: Install base packages
+  ansible.builtin.apt:
+    name: "{{ base_packages }}"
+    state: present
+
+- name: Set timezone
+  community.general.timezone:
+    name: "{{ base_timezone }}"
+
+- name: Check if a reboot is required
+  ansible.builtin.stat:
+    path: /var/run/reboot-required
+  register: base_reboot_required
+  tags: [never, upgrade]
+
+- name: Reboot after kernel upgrade
+  ansible.builtin.reboot:
+  when: base_reboot_required.stat.exists
+  tags: [never, upgrade]

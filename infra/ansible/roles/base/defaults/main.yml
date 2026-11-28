@@ -1,0 +1,5 @@
+base_timezone: Europe/Moscow
+base_packages:
+  - qemu-guest-agent
+  - curl
+  - htop

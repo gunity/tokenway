@@ -1,0 +1,7 @@
+k3s:
+  hosts:
+    tokenway-k3s-01:
+      ansible_host: "{{ lookup('ansible.builtin.pipe', tf_output ~ ' ip') }}"
+      ansible_user: "{{ lookup('ansible.builtin.pipe', tf_output ~ ' user') }}"
+  vars:
+    tf_output: terraform -chdir=../terraform/proxmox output -raw

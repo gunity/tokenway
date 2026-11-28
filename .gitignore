@@ -8,3 +8,6 @@
 *.tfvars
 *.tfvars.*
 !*.tfvars.example
+
+# Ansible
+.ansible/
